@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Projectile Motion – Algebraic Derivation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            background-color: #2a4d69;
+            overflow: hidden;
+            padding: 10px 20px;
+        }
+        .navbar a {
+            float: left;
+            color: #fff;
+            text-align: center;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .navbar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        /* Main layout */
+        .container {
+            display: flex;
+            gap: 40px;
+            padding: 30px 40px;
+        }
+
+        .left-column {
+            width: 300px;
+            font-size: 14px;
+        }
+
+        .right-column {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .slider-container {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .vertical-slider {
+            writing-mode: bt-lr; /* vertical */
+            -webkit-appearance: slider-vertical;
+            height: 260px;
+            margin-right: 15px;
+        }
+
+        .steps {
+            font-size: 14px;
+        }
+
+        .step-box {
+            margin-bottom: 15px;
+        }
+
+        .final-equation {
+            background: #eef;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* Bottom navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px;
+        }
+        .nav-buttons a {
+            background: #2a4d69;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .nav-buttons a:hover {
+            background: #1e3448;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation Bar -->
+<div class="navbar">
+    <a href="overview.html">Overview</a>
+    <a href="stage1_reality.html">Stage 1: Reality</a>
+    <a href="stage2_idealisation.html">Stage 2: Idealisation</a>
+    <a href="stage3_discretisation.html">Stage 3: Discretisation</a>
+    <a href="stage4_graphical.html">Stage 4: Graphical</a>
+    <a href="stage5_algebraic.html">Stage 5: Algebraic</a>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Left Column -->
+    <div class="left-column">
+        <h3 style="color:#2a4d69;">Algebraic Stage</h3>
+        <p>This stage focuses on deriving the <b>trajectory equation</b> of projectile motion algebraically.</p>
+        <p>We use the basic equations of kinematics for horizontal and vertical motion.</p>
+        <p>By eliminating time from the parametric equations, we derive an expression for <b>y</b> in terms of <b>x</b>, angle <b>θ</b>, and initial velocity <b>v₀</b>.</p>
+        <p>Use the vertical slider to walk through each step of the derivation. All previous steps remain visible as you progress.</p>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+        <div class="slider-container">
+            <!-- Vertical Slider -->
+            <input type="range" id="stepSlider" class="vertical-slider" min="-1" max="4" step="1" value="-1">
+            <!-- Steps Output -->
+            <div id="stepsOutput" class="steps"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="nav-buttons">
+    <a href="stage4_geometric.html">&larr; Previous Stage</a>
+    <a href="summary1_intro.html">Next Stage &rarr;</a>
+</div>
+
+<script>
+    const steps = [
+        ["Step 1: Horizontal Motion", "x = v₀ · cos(θ) · t"],
+        ["Step 2: Solving for Time", "t = x / (v₀ · cos(θ))"],
+        ["Step 3: Vertical Motion", "y = v₀ · sin(θ) · t − (1/2) · g · t²"],
+        ["Step 4: Substitute Time", "y = v₀ · sin(θ) · (x / (v₀ · cos(θ))) − (1/2) · g · (x / (v₀ · cos(θ)))²"],
+        ["Step 5: Final Trajectory Equation", "y = x · tan(θ) − (g · x²) / (2 · v₀² · cos²(θ))"]
+    ];
+
+    const stepsOutput = document.getElementById("stepsOutput");
+    const slider = document.getElementById("stepSlider");
+
+    function updateSteps(value) {
+        stepsOutput.innerHTML = "";
+        if (value >= 0) {
+            for (let i = 0; i <= value; i++) {
+                const [title, equation] = steps[i];
+                const div = document.createElement("div");
+                div.className = "step-box";
+                if (i === steps.length - 1) {
+                    div.innerHTML = `<b>${title}</b><br><div class='final-equation'>${equation}</div><br>This is the final trajectory equation.`;
+                } else {
+                    div.innerHTML = `<b>${title}</b><br>${equation}`;
+                }
+                stepsOutput.appendChild(div);
+            }
+        }
+    }
+
+    slider.addEventListener("input", function () {
+        updateSteps(parseInt(slider.value));
+    });
+</script>
+
+</body>
+</html>

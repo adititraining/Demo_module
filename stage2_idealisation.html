@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stage 2: Idealization</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+<style>
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #f8f9fa; }
+    .navbar { background-color: #2a4d69; padding: 10px 20px; }
+    .navbar a { color: white; text-decoration: none; padding: 8px 16px; font-size: 16px; }
+    .navbar a:hover { background-color: #ddd; color: black; }
+    .container { display: flex; gap: 20px; padding: 20px; }
+    .left-col { width: 40%; font-size: 15px; line-height: 1.5; }
+    .right-col { width: 60%; }
+    /* Navigation buttons at bottom */
+    .nav-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin: 20px;
+    }
+    .nav-buttons a {
+        background-color: #2a4d69;
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+    .nav-buttons a:hover {
+        background-color: #ddd;
+        color: black;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<div class="navbar">
+    <a href="overview.html">Overview</a>
+    <a href="stage1_reality.html">Stage 1: Reality</a>
+    <a href="stage2_idealisation.html">Stage 2: Idealization</a>
+    <a href="stage3_discretisation.html">Stage 3: Discretisation</a>
+    <a href="stage4_graphical.html">Stage 4: Graphical</a>
+    <a href="stage5_algebraic.html">Stage 5: Algebraic</a>
+</div>
+
+<!-- Content -->
+<div class="container">
+    <div class="left-col" id="info">
+        <h2 style="color:#2a4d69;">Stage 2: Idealization</h2>
+        <p>We simplify real-world projectile motion into a form that can be modeled easily:</p>
+        <ul>
+            <li>Point mass object</li>
+            <li>No air resistance</li>
+            <li>Uniform gravity (9.8 m/s²)</li>
+        </ul>
+        <p>Adjust sliders to see how initial velocity and launch angle affect the path.</p>
+        <div id="sliders"></div>
+    </div>
+    <div class="right-col" id="plot-holder"></div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="nav-buttons">
+    <a href="stage1_reality.html">&larr; Previous Stage</a>
+    <a href="stage3_discretisation.html">Next Stage &rarr;</a>
+</div>
+
+<script>
+let g = 9.8;
+let v0Slider, angleSlider;
+
+function setup() {
+    let canvas = createCanvas(500, 350);
+    canvas.parent("plot-holder");
+
+    createP("Initial Velocity v₀ (m/s)").parent("sliders");
+    v0Slider = createSlider(5, 50, 20, 1).parent("sliders");
+
+    createP("Launch Angle θ (°)").parent("sliders");
+    angleSlider = createSlider(10, 80, 45, 1).parent("sliders");
+}
+
+function draw() {
+    background(255);
+
+    let v0 = v0Slider.value();
+    let theta = angleSlider.value();
+
+    // Labels
+    fill(0);
+    noStroke();
+    text(`v₀ = ${v0} m/s`, 20, 20);
+    text(`θ = ${theta}°`, 20, 40);
+
+    // Axes
+    stroke(0);
+    line(50, height - 30, width - 20, height - 30);
+    line(50, 20, 50, height - 30);
+
+    // Calculate trajectory
+    let rad = radians(theta);
+    let t_flight = (2 * v0 * sin(rad)) / g;
+    let points = [];
+    for (let t = 0; t <= t_flight; t += 0.02) {
+        let x = v0 * cos(rad) * t;
+        let y = v0 * sin(rad) * t - 0.5 * g * t * t;
+        points.push({x, y});
+    }
+
+    // Fixed scaling
+    let scaleX = 8;
+    let scaleY = 8;
+
+    // Draw path
+    noFill();
+    stroke(0, 128, 255);
+    strokeWeight(2);
+    beginShape();
+    for (let p of points) {
+        vertex(50 + p.x * scaleX, height - 30 - p.y * scaleY);
+    }
+    endShape();
+}
+</script>
+
+</body>
+</html>

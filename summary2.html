@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Projectile Motion – Summary</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f8f9fa; }
+  .navbar { background: #2a4d69; color: white; padding: 10px 20px; font-size: 20px; display:flex; justify-content:space-between; }
+  .navbar a { color:white; margin-left:10px; text-decoration:none; }
+  .navbar a:hover { text-decoration:underline; }
+  .content { padding: 20px; }
+  .summary-stage { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+  .summary-stage.active { display: block; opacity: 1; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+  .nav-buttons button {
+    background: #2a4d69; color: white; border: none;
+    padding: 8px 16px; border-radius: 5px; cursor: pointer;
+  }
+  .nav-buttons button:hover { background: #1e3448; }
+  canvas, img { max-width: 100%; }
+  .slider-container { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<div class="navbar">
+  <div><b>Projectile Motion – Summary</b></div>
+  <div>
+    <a href="#" onclick="goToStage(0)">Reality</a>
+    <a href="#" onclick="goToStage(1)">Idealisation</a>
+    <a href="#" onclick="goToStage(2)">Discretisation</a>
+    <a href="#" onclick="goToStage(3)">Geometric</a>
+    <a href="#" onclick="goToStage(4)">Algebraic</a>
+  </div>
+</div>
+
+<div class="content">
+  <!-- Stage 1 -->
+  <div class="summary-stage active">
+    <h2>Stage 1: Reality</h2>
+    <p>Observation of real-world projectile motion. We capture initial velocity, launch angle, and trajectory shape.</p>
+    <img src="projectile_motion_diagram.png" alt="Reality Observation">
+  </div>
+
+  <!-- Stage 2 -->
+  <div class="summary-stage">
+    <h2>Stage 2: Idealisation</h2>
+    <p>We simplify by ignoring air resistance, using point-mass assumption, and uniform gravity.</p>
+    <canvas id="idealCanvas" width="500" height="300" style="border:1px solid #ccc;"></canvas>
+    <div class="slider-container">
+      <label>Angle (°): <span id="idealAngleVal">45</span></label>
+      <input type="range" id="idealAngleSlider" min="10" max="80" value="45">
+    </div>
+  </div>
+
+  <!-- Stage 3 -->
+  <div class="summary-stage">
+    <h2>Stage 3: Discretisation</h2>
+    <p>Breaking continuous motion into small intervals for easier calculation.</p>
+    <canvas id="discCanvas" width="500" height="300" style="border:1px solid #ccc;"></canvas>
+    <div class="slider-container">
+      <label>Intervals: <span id="intervalVal">20</span></label>
+      <input type="range" id="intervalSlider" min="5" max="50" value="20">
+    </div>
+  </div>
+
+  <!-- Stage 4 -->
+  <div class="summary-stage">
+    <h2>Stage 4: Geometric Analysis</h2>
+    <p>Zoom in on a point to study velocity and force vectors.</p>
+    <canvas id="geomCanvas" width="600" height="400" style="border:1px solid #ccc;"></canvas>
+    <div class="slider-container">
+      <label>Time (s): <span id="geomTimeVal">1.5</span></label>
+      <input type="range" id="geomTimeSlider" min="0.1" max="4" step="0.1" value="1.5">
+    </div>
+  </div>
+
+  <!-- Stage 5 -->
+  <div class="summary-stage">
+    <h2>Stage 5: Algebraic Derivation</h2>
+     <p id="derivationOutput">\( y = x \tan(\theta) - \frac{g x^2}{2 v_0^2 \cos^2(\theta)} \)</p>
+  <button id="playDerivationBtn">Play Derivation Steps ▶</button>
+    <div style="border: 2px solid #2a4d69; background: #eef4ff; padding: 14px; border-radius: 8px; font-size: 18px; margin-bottom: 12px;">
+      <b>Equation of trajectory:</b><br>
+      <span style="font-size: 19px;">
+        \( y = x \tan(\theta) - \frac{g\,x^2}{2\,v_0^2 \cos^2(\theta)} \)
+      </span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 10px;">
+      <div>
+        <label>Initial speed \(v_0\) (m/s): <b id="algV0Val">25</b></label><br>
+        <input id="algV0" type="range" min="5" max="60" step="1" value="25">
+      </div>
+      <div>
+        <label>Launch angle \( \theta \) (°): <b id="algThetaVal">45</b></label><br>
+        <input id="algTheta" type="range" min="5" max="80" step="1" value="45">
+      </div>
+      <div>
+        <label>Probe position \(x\) (m): <b id="algXVal">20</b></label><br>
+        <input id="algX" type="range" min="0" max="80" step="1" value="20">
+      </div>
+      <button id="algPlaySteps" style="background:#2a4d69; color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer;">Play Derivation Steps ▶</button>
+    </div>
+
+    <p>
+      At \(x=\)<b id="algXRead">20</b> m:
+      \( y=\)<b id="algYRead">0.00</b> m,
+      \( v_0=\)<b id="algV0Read">25</b> m/s,
+      \( \theta=\)<b id="algThetaRead">45</b>°
+    </p>
+
+    <canvas id="algCanvas" width="740" height="420" style="background:#fff; border:1px solid #ccc; border-radius:8px; margin-top:10px;"></canvas>
+
+    <div id="algSteps" style="margin-top:16px;">
+      <h3 style="color:#2a4d69;">Step-by-step Derivation</h3>
+      <ol id="algStepsList" style="line-height:1.6; padding-left:18px;">
+        <li class="alg-step" style="display:none;">Horizontal motion: \( x = v_0 \cos\theta \cdot t \)</li>
+        <li class="alg-step" style="display:none;">Solve for time: \( t = \dfrac{x}{v_0 \cos\theta} \)</li>
+        <li class="alg-step" style="display:none;">Vertical motion: \( y = v_0 \sin\theta \cdot t - \dfrac{1}{2}gt^2 \)</li>
+        <li class="alg-step" style="display:none;">Substitute \(t\): \( y = v_0 \sin\theta \cdot \dfrac{x}{v_0\cos\theta} - \dfrac{1}{2}g \left(\dfrac{x}{v_0\cos\theta}\right)^2 \)</li>
+        <li class="alg-step" style="display:none; font-weight:600;">Simplify: \( y = x\tan\theta - \dfrac{g x^2}{2 v_0^2 \cos^2\theta} \)</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button id="prevBtn">Previous</button>
+    <button id="nextBtn">Next</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let currentStage = 0;
+  const stages = document.querySelectorAll(".summary-stage");
+
+  function showStage(index) {
+    stages.forEach((stage, i) => stage.classList.toggle("active", i === index));
+    currentStage = index;
+  }
+
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    if (currentStage < stages.length - 1) showStage(currentStage + 1);
+  });
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    if (currentStage > 0) showStage(currentStage - 1);
+  });
+
+  window.goToStage = (index) => showStage(index);
+
+  // Stage 2
+  const idealCtx = document.getElementById('idealCanvas').getContext('2d');
+  const idealSlider = document.getElementById('idealAngleSlider');
+  const idealVal = document.getElementById('idealAngleVal');
+  function drawIdealisation() {
+    const angle = idealSlider.value;
+    idealVal.textContent = angle;
+    idealCtx.clearRect(0, 0, 500, 300);
+    idealCtx.beginPath();
+    idealCtx.moveTo(20, 280);
+    idealCtx.lineTo(480, 280);
+    idealCtx.stroke();
+    const rad = angle * Math.PI / 180;
+    idealCtx.beginPath();
+    idealCtx.moveTo(20, 280);
+    for (let x = 0; x <= 460; x += 5) {
+      const t = x / 460 * 2;
+      const y = -Math.tan(rad) * t * 40 + (t * t) * 20;
+      idealCtx.lineTo(20 + x, 280 + y);
+    }
+    idealCtx.strokeStyle = "blue";
+    idealCtx.stroke();
+  }
+  idealSlider.addEventListener('input', drawIdealisation);
+
+  // Stage 3
+  const discCtx = document.getElementById('discCanvas').getContext('2d');
+  const intervalSlider = document.getElementById('intervalSlider');
+  const intervalVal = document.getElementById('intervalVal');
+  function drawDiscretisation() {
+    const intervals = intervalSlider.value;
+    intervalVal.textContent = intervals;
+    discCtx.clearRect(0, 0, 500, 300);
+    discCtx.beginPath();
+    discCtx.moveTo(20, 280);
+    discCtx.lineTo(480, 280);
+    discCtx.stroke();
+    for (let i = 0; i <= intervals; i++) {
+      const x = 20 + (i / intervals) * 460;
+      const y = 280 - Math.sin((i / intervals) * Math.PI) * 120;
+      discCtx.beginPath();
+      discCtx.arc(x, y, 3, 0, Math.PI * 2);
+      discCtx.fillStyle = "red";
+      discCtx.fill();
+    }
+  }
+  intervalSlider.addEventListener('input', drawDiscretisation);
+
+  // Stage 4
+  const geomCtx = document.getElementById('geomCanvas').getContext('2d');
+  const geomTimeSlider = document.getElementById('geomTimeSlider');
+  const geomTimeVal = document.getElementById('geomTimeVal');
+  const g = 9.8;
+  function drawGeometric() {
+    const t = parseFloat(geomTimeSlider.value);
+    geomTimeVal.textContent = t;
+    geomCtx.clearRect(0, 0, 600, 400);
+    geomCtx.beginPath();
+    geomCtx.moveTo(50, 350);
+    geomCtx.lineTo(550, 350);
+    geomCtx.moveTo(50, 350);
+    geomCtx.lineTo(50, 50);
+    geomCtx.stroke();
+    let v0 = 25;
+    let theta = 45 * Math.PI / 180;
+    let x = v0 * Math.cos(theta) * t;
+    let y = v0 * Math.sin(theta) * t - 0.5 * g * t * t;
+    let vx = v0 * Math.cos(theta);
+    let vy = v0 * Math.sin(theta) - g * t;
+    let scaleX = 10, scaleY = 10;
+    let px = 50 + x * scaleX;
+    let py = 350 - y * scaleY;
+    geomCtx.fillStyle = "red";
+    geomCtx.beginPath();
+    geomCtx.arc(px, py, 6, 0, Math.PI * 2);
+    geomCtx.fill();
+    geomCtx.fillText("m", px + 10, py - 10);
+    geomCtx.strokeStyle = "blue";
+    geomCtx.beginPath();
+    geomCtx.moveTo(px, py);
+    geomCtx.lineTo(px + vx * 1.5, py - vy * 1.5);
+    geomCtx.stroke();
+    geomCtx.strokeStyle = "green";
+    geomCtx.beginPath();
+    geomCtx.moveTo(px, py);
+    geomCtx.lineTo(px, py + 30);
+    geomCtx.stroke();
+  }
+  geomTimeSlider.addEventListener('input', drawGeometric);
+
+  // Stage 5
+  const algCvs = document.getElementById('algCanvas');
+  const algCtx = algCvs.getContext('2d');
+  const gConst = 9.8;
+  const algV0 = document.getElementById('algV0');
+  const algTheta = document.getElementById('algTheta');
+  const algX = document.getElementById('algX');
+  const algV0Val = document.getElementById('algV0Val');
+  const algThetaVal = document.getElementById('algThetaVal');
+  const algXVal = document.getElementById('algXVal');
+  const algV0Read = document.getElementById('algV0Read');
+  const algThetaRead = document.getElementById('algThetaRead');
+  const algXRead = document.getElementById('algXRead');
+  const algYRead = document.getElementById('algYRead');
+  const algPlaySteps = document.getElementById('algPlaySteps');
+  const stepEls = document.querySelectorAll('#algStepsList .alg-step');
+
+  function toRad(deg) { return deg * Math.PI / 180; }
+  function trajectoryY(x, v0, theta) {
+    const cos = Math.cos(theta), tan = Math.tan(theta);
+    return x * tan - (gConst * x * x) / (2 * v0 * v0 * cos * cos);
+  }
+  function range(v0, theta) {
+    return (v0*v0 * Math.sin(2*theta)) / gConst;
+  }
+
+  function drawAlgebraic() {
+    const v0 = parseFloat(algV0.value);
+    const theta = toRad(parseFloat(algTheta.value));
+    const xp = parseFloat(algX.value);
+    algV0Val.textContent = v0;
+    algThetaVal.textContent = algTheta.value;
+    algXVal.textContent = xp;
+    algV0Read.textContent = v0;
+    algThetaRead.textContent = algTheta.value;
+    algXRead.textContent = xp;
+    const yp = trajectoryY(xp, v0, theta);
+    algYRead.textContent = yp.toFixed(2);
+
+    algCtx.clearRect(0, 0, algCvs.width, algCvs.height);
+    const W = algCvs.width, H = algCvs.height;
+    const left = 60, bottom = H - 40, top = 20, right = W - 20;
+    const R = range(v0, theta);
+    const apexY = (v0 * Math.sin(theta))**2 / (2*gConst);
+    const Xmax = R * 1.05;
+    const Ymax = apexY * 1.2;
+    const sx = (right - left) / Xmax;
+    const sy = (bottom - top) / Ymax;
+
+    algCtx.strokeStyle = '#000';
+    algCtx.beginPath();
+    algCtx.moveTo(left, bottom); algCtx.lineTo(right, bottom);
+    algCtx.moveTo(left, bottom); algCtx.lineTo(left, top);
+    algCtx.stroke();
+
+    algCtx.strokeStyle = '#2a4d69';
+    algCtx.beginPath();
+    for (let xm = 0; xm <= Xmax; xm += Xmax/300) {
+      const y = trajectoryY(xm, v0, theta);
+      const px = left + xm * sx;
+      const py = bottom - y * sy;
+      if (xm === 0) algCtx.moveTo(px, py);
+      else algCtx.lineTo(px, py);
+    }
+    algCtx.stroke();
+
+    const pxp = left + xp * sx;
+    const pyp = bottom - yp * sy;
+    algCtx.fillStyle = 'red';
+    algCtx.beginPath();
+    algCtx.arc(pxp, pyp, 5, 0, Math.PI*2);
+    algCtx.fill();
+  }
+
+  [algV0, algTheta, algX].forEach(el => el.addEventListener('input', drawAlgebraic));
+
+  algPlaySteps.addEventListener('click', async () => {
+    for (let i = 0; i < stepEls.length; i++) {
+      stepEls[i].style.display = 'list-item';
+      await new Promise(r => setTimeout(r, 600));
+    }
+  });
+
+  // Initial draws
+  drawIdealisation();
+  drawDiscretisation();
+  drawGeometric();
+  drawAlgebraic();
+});
+</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</body>
+</html>

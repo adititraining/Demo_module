@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 3: Discretisation</title>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  /* Top Navbar */
+  .navbar {
+    background-color: #2a4d69;
+    overflow: hidden;
+    padding: 10px 20px;
+  }
+  .navbar a {
+    float: left;
+    color: #fff;
+    text-align: center;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-size: 16px;
+  }
+  .navbar a:hover {
+    background-color: #ddd;
+    color: black;
+  }
+  /* Main Layout */
+  .container {
+    display: flex;
+    gap: 30px;
+    margin: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .left-col {
+    width: 50%;
+    padding-right: 20px;
+  }
+  .right-col {
+    width: 50%;
+    text-align: center;
+  }
+  .right-col canvas {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+  }
+  .slider-container {
+    margin-top: 20px;
+    text-align: left;
+  }
+  .slider-label {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  /* Bottom Navigation */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px;
+  }
+  .nav-buttons a {
+    background: #2a4d69;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+  }
+  .nav-buttons a:hover {
+    background: #1e3448;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation Bar -->
+<div class="navbar">
+  <a href="overview.html">Overview</a>
+  <a href="stage1_reality.html">Stage 1: Reality</a>
+  <a href="stage2_idealisation.html">Stage 2: Idealisation</a>
+  <a href="stage3_discretisation.html">Stage 3: Discretisation</a>
+  <a href="stage4_graphical.html">Stage 4: Graphical</a>
+  <a href="stage5_algebraic.html">Stage 5: Algebraic</a>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+  <!-- Left Column -->
+  <div class="left-col">
+    <h2 style="color: #2a4d69;">Stage 3: Discretisation</h2>
+    <p>
+      In this stage, we break the continuous trajectory of the projectile into a series of small, manageable intervals.
+      This process is known as <strong>discretisation</strong>.
+    </p>
+    <p>
+      Each interval can be analysed individually using the equations of motion, allowing us to compute the projectile's
+      position at various points in time.
+    </p>
+    <p>
+      Adjust the sliders to change the initial velocity, launch angle, and the number of intervals to see how the discretisation changes.
+    </p>
+    <div class="slider-container">
+      <div class="slider-label">Initial Velocity (m/s):</div>
+      <input type="range" min="10" max="50" value="25" step="1" id="velocitySlider">
+      <span id="velocityVal">25</span>
+      
+      <div class="slider-label">Launch Angle (°):</div>
+      <input type="range" min="10" max="80" value="45" step="1" id="angleSlider">
+      <span id="angleVal">45</span>
+      
+      <div class="slider-label">Number of Intervals:</div>
+      <input type="range" min="5" max="50" value="20" step="1" id="intervalSlider">
+      <span id="intervalVal">20</span>
+    </div>
+  </div>
+
+  <!-- Right Column -->
+  <div class="right-col" id="plot-holder">
+    <canvas id="discretisationCanvas" width="500" height="350"></canvas>
+  </div>
+</div>
+
+<!-- Bottom Navigation Buttons -->
+<div class="nav-buttons">
+  <a href="stage2_idealisation.html">&larr; Previous Stage</a>
+  <a href="stage4_geometric.html">Next Stage &rarr;</a>
+</div>
+
+<script src="stage3_discretisation.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Overview</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://d3js.org/d3.v6.min.js"></script>
+  <link rel = "stylesheet" href="derivation.css">
+  <link rel="preload" href="derivation.css" as="style">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+<style>
+.heading-button{
+        position:relative;
+        top:100px;
+        left:630px;
+        z-index: 12;
+        font-family: Nunito;
+        font-weight:bold;
+}
+.diagonal-view{
+    position: relative;
+    top:-50px;
+}
+#button{
+    width: 250px;
+    height: 40px;
+    font-size: 16px;
+    background-color: #004B7E;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+}
+</style>
+</head>
+<body id="overflow">
+    <div class="container">
+        <div class="d-flex row">
+          <div class="d-flex flex-column col-md-1">
+          </br></br></br></br></br>
+            <a href="0.0_Outline.html">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32.349" height="47.054" viewBox="0 0 42.349 47.054">
+                  <g id="Polygon_3" data-name="Polygon 3" transform="translate(0 47.054) rotate(-90)" fill="rgba(0,75,126,0.4)">
+                  <path d="M 40.25593948364258 40.84859466552734 L 6.79805850982666 40.84859466552734 C 5.902848720550537 40.84859466552734 5.097368717193604 40.38796234130859 4.643378734588623 39.61641311645508 C 4.189398288726807 38.84486389160156 4.177918434143066 37.91703414916992 4.612668514251709 37.13449478149414 L 21.34160804748535 7.022394180297852 C 21.7889289855957 6.217214107513428 22.60589790344238 5.736504077911377 23.52699851989746 5.736504077911377 C 24.44809913635254 5.736504077911377 25.26506805419922 6.217214107513428 25.71238899230957 7.022394180297852 L 42.44132995605469 37.13448333740234 C 42.87607955932617 37.91703414916992 42.86459732055664 38.84486389160156 42.41061782836914 39.61641311645508 C 41.95662689208984 40.38796234130859 41.15114974975586 40.84859466552734 40.25593948364258 40.84859466552734 Z" stroke="none"/>
+                  <path d="M 23.52699851989746 7.236503601074219 C 23.30724906921387 7.236503601074219 22.90146827697754 7.303325653076172 22.6528377532959 7.750865936279297 L 5.923896789550781 37.86295318603516 C 5.682258605957031 38.29790496826172 5.827877044677734 38.67165374755859 5.936187744140625 38.8557243347168 C 6.044498443603516 39.039794921875 6.300487518310547 39.34859466552734 6.798057556152344 39.34859466552734 L 40.25593948364258 39.34859466552734 C 40.75350952148438 39.34859466552734 41.00949859619141 39.039794921875 41.1178092956543 38.855712890625 C 41.22611999511719 38.67164611816406 41.37173843383789 38.29790496826172 41.13009643554688 37.86295318603516 L 24.40115928649902 7.750865936279297 C 24.15252876281738 7.303325653076172 23.74674797058105 7.236503601074219 23.52699851989746 7.236503601074219 M 23.52699851989746 4.236503601074219 C 24.89430809020996 4.236503601074219 26.26161766052246 4.922313690185547 27.02362823486328 6.293933868408203 L 43.75256729125977 36.40602493286133 C 45.23374938964844 39.0721435546875 43.30587005615234 42.34859466552734 40.25593948364258 42.34859466552734 L 6.798057556152344 42.34859466552734 C 3.748119354248047 42.34859466552734 1.820247650146484 39.0721435546875 3.301429748535156 36.40602493286133 L 20.03036880493164 6.293933868408203 C 20.79237937927246 4.922313690185547 22.15968894958496 4.236503601074219 23.52699851989746 4.236503601074219 Z" stroke="none" fill="#004b7e"/>
+                  </g>
+              </svg>
+          </a>
+
+          </div>
+
+            <div class="d-flex flex-column col-md-11">
+                <div class="d-flex flex-column justify-content-right heading-button">
+                    <h1>Deriving the equation of trajectory</br> for projectile motion</h1><br>
+                   <input class =" btn btn-dark" id = "button" type="button" onclick="location.href='stage1_reality.html'" value="Let's Start" />
+                </div>
+                <div class="d-flex justify-content-center diagonal-view">
+                </br></br>
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="739.496" height="622.209" viewBox="0 0 1039.496 962.209">
+                      
+                        <line  y1="250.5" x2="1129.628" y2="200.5" transform="matrix(0.697154 0.716922 -0.764109 0.645087 0 1)" stroke="#A1A498" stroke-width="2" />
+                        <line x1="635" y1="880" x2="635" y2="940" stroke="#A1A498" stroke-width="2"/>
+                        <line x1="635" y1="940" x2="576" y2="940" stroke="#A1A498" stroke-width="2"/>
+
+                        <line  x1 = "77" y1="-351.5" x2="1128" y2="-251" transform="matrix(0.697154 0.716922 -0.764109 0.645087 0 1)" stroke="#A1A498" stroke-width="2" />
+                        <line x1="975" y1="580" x2="978" y2="649" stroke="#A1A498" stroke-width="2"/>
+                        <line x1="910" y1="632" x2="975" y2="648" stroke="#A1A498" stroke-width="2"/>
+                                                                                                
+                        
+                         <defs>
+                          <pattern id="pattern" preserveAspectRatio="none" width="100%" height="100%" viewBox="0 0 1500 2255">
+                          <g transform="rotate(-90, 1000, 1127.5)">
+                          <image width="2000" height="2255" xlink:href="projectile_motion_diagram.png"/>
+                          </pattern>
+                          <filter id="Rectangle_50" x="92.648" y="113.238" width="432" height="323" filterUnits="userSpaceOnUse">
+                            <feOffset dx="-5" dy="-5" input="SourceAlpha"/>
+                            <feGaussianBlur stdDeviation="13" result="blur"/>
+                            <feFlood flood-opacity="0.161"/>
+                            <feComposite operator="in" in2="blur"/>
+                            <feComposite in="SourceGraphic"/>
+                          </filter>
+                         <filter id="Rectangle_65" x="264.838" y="310.798" width="384" height="275" filterUnits="userSpaceOnUse">
+                            <feOffset dx="-5" dy="-5" input="SourceAlpha"/>
+                            <feGaussianBlur stdDeviation="5" result="blur-2"/>
+                            <feFlood flood-opacity="0.161"/>
+                            <feComposite operator="in" in2="blur-2"/>
+                            <feComposite in="SourceGraphic"/>
+                          </filter>
+                           <filter id="Rectangle_66" x="477" y="505.946" width="384" height="275" filterUnits="userSpaceOnUse">
+                            <feOffset dx="-5" dy="-5" input="SourceAlpha"/>
+                            <feGaussianBlur stdDeviation="5" result="blur-3"/>
+                            <feFlood flood-opacity="0.161"/>
+                            <feComposite operator="in" in2="blur-3"/>
+                            <feComposite in="SourceGraphic"/>
+                          </filter>
+                          <clipPath id="clip-path">
+                            <rect width="353.781" height="224.842" fill="none"/>
+                          </clipPath>
+                          <clipPath id="clip-path-2">
+                            <rect width="217.955" height="361.848" fill="none"/>
+                          </clipPath>
+                          <filter id="Rectangle_67" x="655.496" y="687.209" width="384" height="275" filterUnits="userSpaceOnUse">
+                            <feOffset dx="-5" dy="-5" input="SourceAlpha"/>
+                            <feGaussianBlur stdDeviation="5" result="blur-4"/>
+                            <feFlood flood-opacity="0.161"/>
+                            <feComposite operator="in" in2="blur-4"/>
+                            <feComposite in="SourceGraphic"/>
+                          </filter>
+                          <clipPath id="clip-path-3">
+                            <rect id="Rectangle_10" data-name="Rectangle 10" width="267.025" height="83.646" rx="22" transform="translate(0 0)" fill="#fff" stroke="#707070" stroke-width="1"/>
+                          </clipPath>
+                          <pattern id="pattern-2" preserveAspectRatio="none" width="100%" height="100%" viewBox="0 0 303 141">
+                            <image width="303" height="141" xlink:href="idealisation.png"/>
+                            
+                          </pattern>
+                        </defs>
+                        <rect id="Image_1" data-name="Image 1" width="237.903" height="357.648" rx="20" transform="translate(357.648) rotate(90)" fill="url(#pattern)"/>
+                        <g id="Group_8592" data-name="Group 8592" transform="translate(136.648 157.238)">
+                          <g transform="matrix(1, 0, 0, 1, -136.65, -157.24)" filter="url(#Rectangle_50)">
+                            <rect id="Rectangle_50-2" data-name="Rectangle 50" width="354" height="245" rx="22" transform="translate(136.65 157.24)" fill="#fff" opacity="0.865"/>
+                          </g>
+                          <g id="Group_8586" data-name="Group 8586" transform="translate(17.637 70.455)">
+                          <line id="Line_30" data-name="Line 30" y2="22.849" transform="translate(0 39.5)"
+                           fill="none" stroke="#707070" stroke-width="1"/>
+                           <line id="Line_31" data-name="Line 31" y2="22.849" transform="translate(303.764 41.018)"
+                            fill="none" stroke="#707070" stroke-width="1"/>
+
+                          <!-- Replace curve with external image -->
+                           <image x="-15" y="-170" width="350" height="300" xlink:href="idealisation_1.png" />
+                           </g>
+
+                           <g id="Group_8586" data-name="Group 8586" transform="translate(17.637 70.455)">
+                          <image x="20" y="50" width="400" height="200" xlink:href="discretization_plot.png" />
+                         </g>
+ 
+                        </g>
+                        <!-- <g id="Group_8596" data-name="Group 8596" transform="translate(284.838 330.798)">
+                          <g transform="matrix(1, 0, 0, 1, -284.84, -330.8)" filter="url(#Rectangle_65)">
+                            <rect id="Rectangle_65-2" data-name="Rectangle 65" width="354" height="245" rx="22" transform="translate(284.84 330.8)" fill="#fff" opacity="0.865"/>
+                          </g> -->
+                          <!-- <g id="Group_8587" data-name="Group 8587" transform="translate(43.261 15.696)">
+                            <path id="Path_8244" data-name="Path 8244" d="M9048.807,1364.155l2.143,12.424,97.664,23.716-27.479-102.844Z" transform="translate(-8949.75 -1284.06)" fill="#e4f4ff" stroke="#059ffc" stroke-width="1"/>
+                            <line id="Line_32" data-name="Line 32" y2="21.783" transform="translate(0 113.692)" fill="none" stroke="#707070" stroke-width="1"/>
+                            <line id="Line_33" data-name="Line 33" y2="21.783" transform="translate(289.049 116.04)" fill="none" stroke="#707070" stroke-width="1"/>
+                            <g id="Ellipse_31" data-name="Ellipse 31" transform="translate(92.898 74.318)" fill="#e4f4ff" stroke="#059ffc" stroke-width="1">
+                              <ellipse cx="11.532" cy="11.532" rx="11.532" ry="11.532" stroke="none"/>
+                              <ellipse cx="11.532" cy="11.532" rx="11.032" ry="11.032" fill="none"/>
+                            </g> -->
+                            <!-- <g id="Ellipse_32" data-name="Ellipse 32" transform="translate(147.996 0)" fill="#e4f4ff" stroke="#059ffc" stroke-width="2">
+                              <ellipse cx="58.942" cy="58.942" rx="58.942" ry="58.942" stroke="none"/>
+                              <ellipse cx="58.942" cy="58.942" rx="57.942" ry="57.942" fill="none"/>
+                            </g> -->
+                            <!-- <ellipse id="Ellipse_33" data-name="Ellipse 33" cx="7.047" cy="7.047" rx="7.047" ry="7.047" transform="translate(176.186 33.315)" fill="#24b12a"/>
+                            <ellipse id="Ellipse_34" data-name="Ellipse 34" cx="7.047" cy="7.047" rx="7.047" ry="7.047" transform="translate(200.531 52.535)" fill="#24b12a"/>
+                            <ellipse id="Ellipse_35" data-name="Ellipse 35" cx="7.047" cy="7.047" rx="7.047" ry="7.047" transform="translate(226.158 69.193)" fill="#24b12a"/>
+                            <path id="Path_8241" data-name="Path 8241" d="M0,19.414S39.02-55.091,88.829-37.5,164.55,66.158,215.912,66.158s74.583-50.4,73.068-46.745" transform="translate(0 116.299)" fill="none" stroke="#24b12a" stroke-linecap="round" stroke-width="3" stroke-dasharray="0 12"/>
+                          </g>
+                        </g> -->
+                          <!-- <g id="Group_8597" data-name="Group 8597" transform="translate(490.648 525.946)">
+                          <g transform="matrix(1, 0, 0, 1, -490.65, -525.95)" filter="url(#Rectangle_66)">
+                            <rect id="Rectangle_66-2" data-name="Rectangle 66" width="354" height="245" rx="22" transform="translate(497 525.95)" fill="#fff" opacity="0.865"/>
+                          </g>
+                          <g id="Group_8588" data-name="Group 8588" transform="translate(0 14.711)">
+                            <g id="Repeat_Grid_2" data-name="Repeat Grid 2" transform="translate(4.033 0)" opacity="0.1" clip-path="url(#clip-path)">
+                              <g id="Group_8584" data-name="Group 8584" transform="translate(-1319 -209)">
+                                <line id="Line_40" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                             <!-- <g id="Group_8584-2" data-name="Group 8584" transform="translate(-1258 -209)">
+                                <line id="Line_40-2" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-2" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-2" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-2" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                               <g id="Group_8584-3" data-name="Group 8584" transform="translate(-1197 -209)">
+                                <line id="Line_40-3" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-3" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-3" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-3" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-4" data-name="Group 8584" transform="translate(-1136 -209)">
+                                <line id="Line_40-4" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-4" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-4" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-4" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-5" data-name="Group 8584" transform="translate(-1075 -209)">
+                                <line id="Line_40-5" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-5" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-5" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-5" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-6" data-name="Group 8584" transform="translate(-1014 -209)">
+                                <line id="Line_40-6" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-6" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-6" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-6" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-7" data-name="Group 8584" transform="translate(-1319 -87)">
+                                <line id="Line_40-7" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-7" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-7" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-7" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-8" data-name="Group 8584" transform="translate(-1258 -87)">
+                                <line id="Line_40-8" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-8" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-8" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-8" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-9" data-name="Group 8584" transform="translate(-1197 -87)">
+                                <line id="Line_40-9" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-9" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-9" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-9" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-10" data-name="Group 8584" transform="translate(-1136 -87)">
+                                <line id="Line_40-10" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-10" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-10" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-10" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-11" data-name="Group 8584" transform="translate(-1075 -87)">
+                                <line id="Line_40-11" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-11" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-11" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-11" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!-- <g id="Group_8584-12" data-name="Group 8584" transform="translate(-1014 -87)">
+                                <line id="Line_40-12" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-12" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-12" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-12" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                            </g> -->
+                            <!-- <line id="Line_36" data-name="Line 36" y2="22.264" transform="translate(29.572 101.192)" fill="none" stroke="#707070" stroke-width="1"/>
+                            <line id="Line_37" data-name="Line 37" y2="22.264" transform="translate(325.003 105.035)" fill="none" stroke="#707070" stroke-width="1"/>
+                            <line id="Line_38" data-name="Line 38" y2="159.776" transform="translate(29.679 29.987)" fill="none" stroke="#059fff" stroke-width="1"/>
+                            <line id="Line_39" data-name="Line 39" x2="295.979" transform="translate(29.024 116.167)" fill="none" stroke="#059fff" stroke-width="1"/> -->
+                              <!-- <g id="Repeat_Grid_3" data-name="Repeat Grid 3" transform="translate(361.848) rotate(90)" opacity="0.1" clip-path="url(#clip-path-2)">
+                              <g id="Group_8584-13" data-name="Group 8584" transform="translate(-1319 -209)">
+                                <line id="Line_40-13" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-13" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-13" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-13" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>  -->
+                               <!-- <g id="Group_8584-14" data-name="Group 8584" transform="translate(-1256 -209)">
+                                <line id="Line_40-14" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-14" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-14" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-14" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> 
+                              <!-- <g id="Group_8584-15" data-name="Group 8584" transform="translate(-1193 -209)">
+                                <line id="Line_40-15" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-15" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-15" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-15" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g> -->
+                              <!--<g id="Group_8584-16" data-name="Group 8584" transform="translate(-1130 -209)">
+                                <line id="Line_40-16" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-16" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-16" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-16" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-17" data-name="Group 8584" transform="translate(-1319 -87)">
+                                <line id="Line_40-17" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-17" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-17" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-17" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-18" data-name="Group 8584" transform="translate(-1256 -87)">
+                                <line id="Line_40-18" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-18" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-18" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-18" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-19" data-name="Group 8584" transform="translate(-1193 -87)">
+                                <line id="Line_40-19" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-19" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-19" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-19" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-20" data-name="Group 8584" transform="translate(-1130 -87)">
+                                <line id="Line_40-20" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-20" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-20" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-20" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-21" data-name="Group 8584" transform="translate(-1319 35)">
+                                <line id="Line_40-21" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-21" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-21" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-21" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-22" data-name="Group 8584" transform="translate(-1256 35)">
+                                <line id="Line_40-22" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-22" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-22" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-22" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-23" data-name="Group 8584" transform="translate(-1193 35)">
+                                <line id="Line_40-23" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-23" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-23" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-23" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                              <g id="Group_8584-24" data-name="Group 8584" transform="translate(-1130 35)">
+                                <line id="Line_40-24" data-name="Line 40" y2="122" transform="translate(1319.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_43-24" data-name="Line 43" y2="122" transform="translate(1349.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_41-24" data-name="Line 41" y2="122" transform="translate(1334.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                                <line id="Line_42-24" data-name="Line 42" y2="122" transform="translate(1364.5 209)" fill="none" stroke="#059fff" stroke-width="1"/>
+                              </g>
+                            </g>-->
+                            <!-- <path id="Path_8243" data-name="Path 8243" d="M0,26.162s39.867-82.94,90.757-63.353S168.122,78.2,220.6,78.2s76.2-56.1,74.654-52.038" transform="translate(29.572 93.414)" fill="none" stroke="#24b12a" stroke-linecap="round" stroke-width="2" stroke-dasharray="5 7" opacity="0.3"/>
+                            <ellipse id="Ellipse_36" data-name="Ellipse 36" cx="2.619" cy="2.619" rx="2.619" ry="2.619" transform="translate(127.14 58.468)" fill="#24b12a"/>
+                            <ellipse id="Ellipse_37" data-name="Ellipse 37" cx="2.619" cy="2.619" rx="2.619" ry="2.619" transform="translate(137.617 66.325)" fill="#24b12a"/>
+                            <ellipse id="Ellipse_38" data-name="Ellipse 38" cx="2.619" cy="2.619" rx="2.619" ry="2.619" transform="translate(146.784 72.874)" fill="#24b12a"/>
+                            <text id="_x_y_" data-name="(x,y)" transform="translate(133.688 52.681)" fill="#059ffc" font-size="6" font-family="IBMPlexSans-SemiBold, IBM Plex Sans" font-weight="600"><tspan x="0" y="0">(x,y)</tspan></text>
+                            <text id="_x_y_2" data-name="(x,y)" transform="translate(155.952 72.325)" fill="#059ffc" font-size="6" font-family="IBMPlexSans-SemiBold, IBM Plex Sans" font-weight="600"><tspan x="0" y="0">(x,y)</tspan></text>
+                          </g>
+                        </g> -->
+                         <!-- <g id="Group_8598" data-name="Group 8598" transform="translate(675.496 707.209)">
+                          <g transform="matrix(1, 0, 0, 1, -675.5, -707.21)" filter="url(#Rectangle_67)">
+                            <rect id="Rectangle_67-2" data-name="Rectangle 67" width="354" height="245" rx="22" transform="translate(675.5 707.21)" fill="#fff" opacity="0.865"/>
+                          </g> -->
+                          <!--<g id="Group_8590" data-name="Group 8590" transform="translate(6.643 49.235)">
+                            <rect id="Rectangle_41" data-name="Rectangle 41" width="57.064" height="10.974" rx="5" transform="translate(105.235 19.753)" fill="#069ffc" opacity="0.2"/>
+                            <rect id="Rectangle_43" data-name="Rectangle 43" width="57.064" height="10.974" rx="5" transform="translate(119.501 46.09)" fill="#069ffc" opacity="0.2"/>
+                            <rect id="Rectangle_44" data-name="Rectangle 44" width="57.064" height="10.974" rx="5" transform="translate(148.033)" fill="#069ffc" opacity="0.2"/>
+                            <rect id="Rectangle_45" data-name="Rectangle 45" width="57.064" height="10.974" rx="5" transform="translate(76.703)" fill="#069ffc" opacity="0.1"/>
+                            <rect id="Rectangle_42" data-name="Rectangle 42" width="57.064" height="10.974" rx="5" transform="translate(165.591 30.727)" fill="#069ffc" opacity="0.2"/>
+                            <g id="Group_8591" data-name="Group 8591" transform="translate(0 36.214)">
+                              <g id="Mask_Group_1" data-name="Mask Group 1" transform="translate(32.978 23.892)" clip-path="url(#clip-path-3)">
+                                <rect id="Image_2" data-name="Image 2" width="266.861" height="124.183" rx="28" transform="translate(0.043 -40.394)" fill="url(#pattern-2)"/>
+                              </g>
+                              <rect id="Rectangle_46" data-name="Rectangle 46" width="339.737" height="131.431" fill="#059ffc" style="mix-blend-mode: lighten;isolation: isolate"/>
+                            </g>
+                          </g>
+                        </g>--> -->
+                        <!-- Geometric Stage -->
+                        <g id="Group_geometric" data-name="Group geometric" transform="translate(17.637 70.455)">
+                        <image x="350" y="400" width="380" height="200" xlink:href="geometric.png" />
+                        </g>
+                        <!-- <g id="Group_algebraic" data-name="Group algebraic" transform="translate(17.637 70.455)">
+                        <image x="490" y="570" width="360" height="200" xlink:href="algebraic_equation.png" />
+                        </g> -->
+                        <!-- Algebraic Stage inside dark blue highlight box -->
+                         <g id="Group_algebraic" data-name="Group algebraic" transform="translate(17.637 70.455)">
+    
+                          <!-- Dark blue highlight box -->
+                        <rect x="490" y="570" width="370" height="210" rx="20"
+                        fill="#004b7e" opacity="0.8" />
+
+                          <!-- Algebraic equation image on top -->
+                          <image x="510" y="640" width="350" height="80" 
+                           xlink:href="algebraic_equation.png" />
+                           </g>
+
+
+
+
+                        <text x="20" y="30" font-size = 2.50em font-weight="" font-family="Nunito">Reality</text>
+                        <text x="160" y="190" font-size = 2.50em font-weight="" font-family="Nunito">Idealization</text>
+                        <text x="300" y="360" font-size = 2.50em font-weight="" font-family="Nunito">Discretization</text>
+                        <text x="520" y="560" font-size = 2.50em font-weight="" font-family="Nunito">Geometric</text>
+                        <text x="695" y="740" font-size = 2.50em font-weight="" font-family="Nunito">Algebraic</text> 
+
+                      </svg>     
+                </div>
+        </div>
+        
+    </div>
+</body>
+</html>
+

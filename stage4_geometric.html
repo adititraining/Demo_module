@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 4: Geometric Stage – Zoomed Analysis</title>
+<style>
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f8f9fa; }
+    .navbar { background: #2a4d69; color: white; padding: 10px 20px; }
+    .navbar b { font-size: 18px; }
+    .navbar a { color: white; text-decoration: none; margin-right: 15px; font-size: 14px; }
+    .navbar a:hover { text-decoration: underline; }
+    .container { display: flex; gap: 40px; padding: 20px; }
+    .left-col { width: 45%; font-size: 15px; line-height: 1.5; }
+    .right-col { width: 80%; }
+    .slider-container { margin-top: 15px; }
+    .slider-label { font-weight: bold; }
+    canvas { background: white; border: 1px solid #ccc; }
+    .nav-buttons { display: flex; justify-content: space-between; margin: 20px; }
+    .nav-buttons a { background: #2a4d69; color: white; padding: 8px 16px; border-radius: 5px; text-decoration: none; }
+    .nav-buttons a:hover { background: #1e3448; }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation Bar -->
+<div class="navbar">
+    <b>Projectile Motion Interactive</b>
+    <span style="float:right;">
+        <a href="overview.html">Home</a>
+        <a href="stage1_reality.html">Stages</a>
+        <a href="about.html">About</a>
+    </span>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Left Column -->
+    <div class="left-col">
+        <h2 style="color:#2a4d69;">Stage 4: Geometric Stage – Zoomed Analysis</h2>
+        <p>
+        Now that we've broken the motion into small parts (discretization), we zoom in on one point on the trajectory.
+        We place this point inside a <b>coordinate system</b> and identify the <b>forces and velocities</b> acting on it.
+        </p>
+        <ul>
+            <li><b>x-axis:</b> horizontal motion with constant velocity</li>
+            <li><b>y-axis:</b> vertical motion affected by gravity</li>
+            <li><b>v:</b> total velocity vector at time t</li>
+            <li><b>mg:</b> force acting downward due to gravity</li>
+        </ul>
+        <p>
+        This geometric model helps us apply Newton's Second Law in two dimensions and derive equations of motion.
+        Use the sliders to adjust the speed, angle, and the time point to see changes in forces and vectors.
+        </p>
+
+        <!-- Sliders -->
+        <div class="slider-container">
+            <div class="slider-label">Initial Velocity v₀ (m/s): <span id="v0Val">25</span></div>
+            <input type="range" id="v0Slider" min="10" max="50" step="1" value="25">
+
+            <div class="slider-label">Launch Angle θ (°): <span id="angleVal">45</span></div>
+            <input type="range" id="angleSlider" min="10" max="80" step="1" value="45">
+
+            <div class="slider-label">Time t (s): <span id="timeVal">1.5</span></div>
+            <input type="range" id="timeSlider" min="0.1" max="4.0" step="0.1" value="1.5">
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-col">
+        <canvas id="geomCanvas" width="600" height="500"></canvas>
+    </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="nav-buttons">
+    <a href="stage3_discretisation.html">&larr; Previous Stage</a>
+    <a href="stage5_algebraic.html">Next Stage &rarr;</a>
+</div>
+
+<script>
+const canvas = document.getElementById('geomCanvas');
+const ctx = canvas.getContext('2d');
+
+const v0Slider = document.getElementById('v0Slider');
+const angleSlider = document.getElementById('angleSlider');
+const timeSlider = document.getElementById('timeSlider');
+
+const v0Val = document.getElementById('v0Val');
+const angleVal = document.getElementById('angleVal');
+const timeVal = document.getElementById('timeVal');
+
+const g = 9.8;
+
+function drawGeometric() {
+    let v0 = parseFloat(v0Slider.value);
+    let thetaDeg = parseFloat(angleSlider.value);
+    let theta = thetaDeg * Math.PI / 180;
+    let t = parseFloat(timeSlider.value);
+
+    v0Val.textContent = v0;
+    angleVal.textContent = thetaDeg;
+    timeVal.textContent = t;
+
+    let x = v0 * Math.cos(theta) * t;
+    let y = v0 * Math.sin(theta) * t - 0.5 * g * t * t;
+    let vx = v0 * Math.cos(theta);
+    let vy = v0 * Math.sin(theta) - g * t;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Axes
+    ctx.beginPath();
+    ctx.moveTo(60, 450);
+    ctx.lineTo(650, 450); // horizontal axis
+    ctx.moveTo(60, 450);
+    ctx.lineTo(60, 50);   // vertical axis
+    ctx.strokeStyle = "#000";
+    ctx.stroke();
+
+    // Scale dynamically to fit in canvas
+    let scaleX = 30; // smaller to ensure point is visible
+    let scaleY = 30;
+
+    let px = 60 + x * scaleX;
+    let py = 450 - y * scaleY;
+
+    // Ensure point stays within bounds
+    if (px > 650) px = 650;
+    if (py < 50) py = 50;
+    if (py > 450) py = 450;
+
+    // Mass point
+    ctx.fillStyle = "red";
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText("mass point (m)", px + 10, py - 10);
+
+    // Velocity vector (blue)
+    ctx.strokeStyle = "blue";
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px + vx * scaleX * 0.1, py - vy * scaleY * 0.1);
+    ctx.stroke();
+    ctx.fillStyle = "blue";
+    ctx.fillText("v", px + vx * scaleX * 0.1 + 5, py - vy * scaleY * 0.1);
+
+    // Gravity vector (green)
+    ctx.strokeStyle = "green";
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px, py + 50);
+    ctx.stroke();
+    ctx.fillStyle = "green";
+    ctx.fillText("mg", px + 5, py + 55);
+
+    ctx.fillStyle = "black";
+    ctx.font = "14px Segoe UI";
+    ctx.fillText(`v₀ = ${v0} m/s`, 80, 30);
+    ctx.fillText(`θ = ${thetaDeg}°`, 250, 30);
+    ctx.fillText(`t = ${t} s`, 400, 30);
+}
+
+v0Slider.addEventListener('input', drawGeometric);
+angleSlider.addEventListener('input', drawGeometric);
+timeSlider.addEventListener('input', drawGeometric);
+
+drawGeometric();
+</script>
+
+</body>
+</html>
